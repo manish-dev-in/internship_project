@@ -177,3 +177,21 @@ Never upload `.env.local` or database credentials to GitHub.
 ## Project Purpose
 
 This project was developed as a college group project to demonstrate CRUD operations, database connectivity, API development, form validation, and responsive web application development using Next.js and MongoDB.
+
+
+## Project Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Students List
+![Students List](screenshots/students-list.png)
+
+### Add Student
+![Add Student](screenshots/add-student.png)
+
+### Student Details
+![Student Details](screenshots/student-details.png)
+
+### Edit Student
+![Edit Student](screenshots/edit-student.png)
