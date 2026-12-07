@@ -1,36 +1,179 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
-## Getting Started
+# Student Record Management System
 
-First, run the development server:
+A web-based Student Record Management System built using Next.js, JavaScript, Tailwind CSS, MongoDB Atlas, and Mongoose.
+
+This application helps manage student records through a dashboard where users can add, view, update, delete, search, and filter student information.
+
+## Features
+
+- Dashboard with total student statistics
+- Add new student records
+- View all registered students
+- View individual student details
+- Update existing student information
+- Delete student records
+- Search students by name, roll number, and email
+- Filter students by course
+- Filter students by semester
+- Pagination with 10 students per page
+- Form validation
+- Unique roll number and email validation
+- Responsive user interface
+- MongoDB Atlas database integration
+- Automatic createdAt and updatedAt timestamps
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Next.js | Frontend and backend framework |
+| JavaScript | Application programming |
+| React | User interface |
+| Tailwind CSS | Styling and responsive design |
+| MongoDB Atlas | Cloud database |
+| Mongoose | MongoDB object modeling |
+| Node.js | JavaScript runtime |
+
+## Student Information
+
+The application stores the following information:
+
+- Full Name
+- Roll Number
+- Email Address
+- Phone Number
+- Course
+- Semester
+- Gender
+- Address
+- Created At
+- Updated At
+
+## Validation Rules
+
+- Name, roll number, and email are required.
+- Roll number must be unique.
+- Email must be valid and unique.
+- Phone number must be a valid 10-digit Indian mobile number if provided.
+- Course must be BCA, BSc, BTech, or MCA.
+- Semester must be between 1 and 8.
+- Gender must be Male, Female, or Other.
+
+## Project Structure
+
+```text
+student-management-system/
+│
+├── app/
+│   ├── api/
+│   │   ├── students/
+│   │   │   ├── route.js
+│   │   │   └── [id]/
+│   │   │       └── route.js
+│   │   └── test-db/
+│   │       └── route.js
+│   │
+│   ├── students/
+│   │   ├── page.js
+│   │   ├── new/
+│   │   │   └── page.js
+│   │   └── [id]/
+│   │       ├── page.js
+│   │       └── edit/
+│   │           └── page.js
+│   │
+│   ├── globals.css
+│   ├── layout.js
+│   └── page.js
+│
+├── lib/
+│   └── mongodb.js
+│
+├── models/
+│   └── Student.js
+│
+├── public/
+├── .env.local
+├── package.json
+└── README.md
+```
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### 2. Open the project folder
+
+```bash
+cd student-management-system
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure MongoDB
+
+Create a `.env.local` file in the root directory.
+
+Add your MongoDB Atlas connection string:
+
+```env
+MONGODB_URI="your_mongodb_connection_string"
+```
+
+Replace the value with your actual MongoDB Atlas connection string.
+
+### 5. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the following URL in your browser:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## API Documentation
 
-## Learn More
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/students | Get all students |
+| POST | /api/students | Add a new student |
+| GET | /api/students/[id] | Get student by ID |
+| PUT | /api/students/[id] | Update student |
+| DELETE | /api/students/[id] | Delete student |
+| GET | /api/test-db | Test database connection |
 
-To learn more about Next.js, take a look at the following resources:
+## Database
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The project uses MongoDB Atlas as its cloud database and Mongoose for schema definition, validation, and database operations.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Student records are stored in the `students` collection.
 
-## Deploy on Vercel
+## User Interface
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The application includes:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Dashboard
+- Students List
+- Add Student Form
+- Student Details
+- Edit Student Form
+
+## Security Note
+
+Keep your MongoDB connection string private.
+
+Never upload `.env.local` or database credentials to GitHub.
+
+## Project Purpose
+
+This project was developed as a college group project to demonstrate CRUD operations, database connectivity, API development, form validation, and responsive web application development using Next.js and MongoDB.
